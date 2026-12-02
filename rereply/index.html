@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Re: 건강보험">
+<meta name="format-detection" content="telephone=no">
+<meta name="description" content="Re: 건강보험 — 보험료에 답장합니다. 2027년, 매달 보험료에 답장이 오는 세계를 휴대폰으로 체험해 보세요. (공모전 시연용 프로토타입)">
+<meta property="og:title" content="Re: 건강보험 — 보험료에 답장합니다">
+<meta property="og:description" content="2027년 8월, 보험료에 답장이 오는 세계의 휴대폰을 잠시 빌려드립니다.">
+<title>Re: 건강보험 — 보험료에 답장합니다</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.svg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Nanum+Pen+Script&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="stage">
+  <!-- 데스크톱 전용 안내 패널 (모바일에서는 숨김) -->
+  <aside class="panel" aria-label="프로젝트 소개">
+    <div class="panel-eyebrow">RE:BOOM 공모전 · A안 시연</div>
+    <h1 class="panel-title"><span class="re">Re:</span> 건강보험</h1>
+    <p class="panel-lead">보험료에 답장합니다</p>
+    <p class="panel-body">국민은 50년 동안 매달 보험료를 보내왔지만, 돌아온 건 다음 달 고지서뿐이었습니다. 이 화면은 공단이 처음으로 매달 보험료에 <b>답장</b>하기 시작한 2027년 8월, 한 사람의 휴대폰입니다.</p>
+    <div class="panel-system">
+      <div><b>RE:PLY</b><span>공단이 매달 보험료에 답한다</span></div>
+      <div><b>RE:VEAL</b><span>영수증 속에 묻혀 있던 혜택을 숫자로 드러낸다</span></div>
+    </div>
+    <div class="panel-qr">
+      <div id="qr" class="qr"></div>
+      <div>
+        <b>내 휴대폰으로 체험하기</b>
+        <p>카메라로 QR을 비추면 휴대폰 화면 전체가 2027년의 휴대폰이 됩니다.</p>
+      </div>
+    </div>
+    <button class="panel-btn" data-action="restart">처음부터 다시 보기</button>
+    <p class="panel-note">모든 인물·금액·기관 화면은 공모전 시연을 위한 가상 데이터입니다.</p>
+  </aside>
+
+  <div class="device-wrap">
+    <div class="device" id="device">
+      <div class="btn-side l1"></div><div class="btn-side l2"></div><div class="btn-side l3"></div><div class="btn-side r1"></div>
+      <div class="screen sb-light" id="screen">
+        <div class="statusbar" id="statusbar">
+          <span class="sb-time" data-clock></span>
+          <span class="sb-icons">
+            <svg width="18" height="12" viewBox="0 0 18 12"><rect x="0" y="8" width="3" height="4" rx="1"/><rect x="5" y="5.5" width="3" height="6.5" rx="1"/><rect x="10" y="3" width="3" height="9" rx="1"/><rect x="15" y="0" width="3" height="12" rx="1"/></svg>
+            <span class="sb-5g">5G</span>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.8" fill="none" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="9" rx="2.4"/><path d="M25 4.5v4c.8-.3 1.4-1.1 1.4-2s-.6-1.7-1.4-2z" opacity=".45"/></svg>
+          </span>
+        </div>
+        <div class="island" id="island"></div>
+
+        <div class="layer home" id="home"></div>
+        <div id="apps"></div>
+        <div class="layer lock" id="lock"></div>
+        <div class="layer intro" id="intro"></div>
+        <div class="faceid" id="faceid"></div>
+        <div id="sheets"></div>
+        <div class="toast" id="toast"></div>
+        <div class="homebar" id="homebar"><i></i></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/qrcode.js"></script>
+<script src="js/data.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
