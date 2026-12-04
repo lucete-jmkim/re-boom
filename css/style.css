@@ -1,5 +1,5 @@
 /* =========================================================
-   Re: 건강보험 — 시연용 스마트폰 UI
+   RE:PLY — 시연용 스마트폰 UI
    ========================================================= */
 :root {
   --coral: #E4664A;
@@ -7,9 +7,9 @@
   --ink: #17233D;
   --ink-2: #4A556B;
   --ink-3: #8A93A5;
-  --line: #E7E3DA;
-  --paper: #FAF6EE;
-  --paper-2: #F3EDE1;
+  --line: #E3E7EE;
+  --paper: #F7F8FB;
+  --paper-2: #EEF1F6;
   --bg: #F2F2F7;
   --card: #FFFFFF;
   --green: #2FB767;
@@ -30,7 +30,7 @@ html, body { height: 100%; }
 body {
   font-family: var(--font);
   color: var(--ink);
-  background: #E9E5DC;
+  background: #EDF0F5;
   overflow: hidden;
   -webkit-font-smoothing: antialiased;
   -webkit-text-size-adjust: 100%;
@@ -47,9 +47,9 @@ svg { display: block; }
   height: 100vh; height: 100dvh;
   display: flex; align-items: center; justify-content: center; gap: 72px;
   background:
-    radial-gradient(900px 600px at 85% 10%, #F6D9CC 0%, transparent 60%),
-    radial-gradient(700px 600px at 0% 100%, #DCE3EF 0%, transparent 60%),
-    #EEEAE2;
+    radial-gradient(900px 640px at 78% 20%, #DCE4FF 0%, transparent 62%),
+    radial-gradient(760px 600px at 0% 100%, #E6E0F7 0%, transparent 60%),
+    #EEF1F6;
 }
 .panel { width: 360px; flex: none; }
 .panel-eyebrow { font-size: 13px; font-weight: 600; letter-spacing: .02em; color: var(--coral); margin-bottom: 14px; }
@@ -72,23 +72,29 @@ svg { display: block; }
 .device-wrap { flex: none; width: calc(414px * var(--s, 1)); height: calc(868px * var(--s, 1)); }
 .device {
   position: relative; width: 414px; height: 868px; padding: 12px;
-  border-radius: 68px; background: #0d0d0f;
+  border-radius: 68px; background: #050506;
   box-shadow:
-    inset 0 0 0 2px #3a3a3e, inset 0 0 0 5px #0d0d0f, inset 0 0 0 6px #2a2a2d,
-    0 50px 90px -20px rgba(23,35,61,.45), 0 20px 40px -20px rgba(0,0,0,.5);
+    0 0 0 1.5px #b9bcc2, 0 0 0 3.5px #6b6e74, 0 0 0 5px #2c2d31, 0 0 0 6px #8d9096,
+    inset 0 0 0 2px #1c1c1f,
+    0 70px 120px -40px rgba(20,28,60,.55), 0 30px 60px -30px rgba(20,28,60,.45);
   transform: scale(var(--s, 1)); transform-origin: top left;
 }
-.btn-side { position: absolute; width: 4px; background: #222; border-radius: 2px; }
-.btn-side.l1 { left: -3px; top: 150px; height: 32px; }
-.btn-side.l2 { left: -3px; top: 210px; height: 62px; }
-.btn-side.l3 { left: -3px; top: 286px; height: 62px; }
-.btn-side.r1 { right: -3px; top: 240px; height: 96px; }
+.btn-side { position: absolute; width: 5px; background: linear-gradient(90deg,#5f6268,#b7babf 60%,#7d8086); border-radius: 2px; box-shadow: 0 0 0 .5px rgba(0,0,0,.35); }
+.btn-side.l1 { left: -10px; top: 150px; height: 32px; }
+.btn-side.l2 { left: -10px; top: 210px; height: 62px; }
+.btn-side.l3 { left: -10px; top: 286px; height: 62px; }
+.btn-side.r1 { right: -10px; top: 240px; height: 96px; }
 
 .screen {
   position: relative; width: 100%; height: 100%;
   border-radius: 56px; overflow: hidden; background: #000;
   isolation: isolate; contain: layout paint;
 }
+.screen::after { content: ''; position: absolute; inset: 0; z-index: 95; pointer-events: none; border-radius: inherit;
+  background: linear-gradient(118deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,0) 30%); }
+.island::after { content: ''; position: absolute; right: 14px; top: 12px; width: 12px; height: 12px; border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #2c3a5c, #04060b 70%); }
+.island.wide::after { display: none; }
 
 /* ---------- 모바일: 화면 전체가 휴대폰 ---------- */
 @media (max-width: 600px), (max-height: 520px) and (pointer: coarse) {
@@ -100,6 +106,7 @@ svg { display: block; }
   .device { width: 100%; height: 100%; padding: 0; border-radius: 0; box-shadow: none; transform: none; background: #000; }
   .btn-side { display: none; }
   .screen { border-radius: 0; }
+  .screen::after { display: none; }
   .statusbar, .island { display: none !important; }
 }
 @media (min-width: 601px) and (max-width: 900px) { .panel { display: none; } }
@@ -145,17 +152,15 @@ svg { display: block; }
 /* ---------- 배경화면 (오리지널) ---------- */
 .wall-dawn {
   background:
-    radial-gradient(120% 70% at 20% 0%, #F7B79E 0%, transparent 55%),
-    radial-gradient(90% 60% at 100% 35%, #E4664A 0%, transparent 60%),
-    radial-gradient(120% 70% at 0% 100%, #2B3A67 0%, transparent 60%),
-    linear-gradient(170deg, #F2A07F 0%, #C9574A 45%, #24305A 100%);
+    radial-gradient(110% 60% at 85% 100%, rgba(255,140,175,.55) 0%, transparent 60%),
+    radial-gradient(100% 60% at 10% 0%, #4F6BFF 0%, transparent 55%),
+    linear-gradient(170deg, #18215C 0%, #3B308F 50%, #8A4F9E 82%, #C96B8E 100%);
 }
 .wall-dusk {
   background:
-    radial-gradient(110% 60% at 80% 0%, #F4C58E 0%, transparent 55%),
-    radial-gradient(90% 60% at 0% 40%, #7C9BC9 0%, transparent 60%),
-    radial-gradient(120% 70% at 100% 100%, #17233D 0%, transparent 60%),
-    linear-gradient(170deg, #EBB98A 0%, #6E86B4 50%, #1B2645 100%);
+    radial-gradient(100% 60% at 80% 0%, #6C7CFF 0%, transparent 55%),
+    radial-gradient(120% 70% at 0% 100%, #0B1030 0%, transparent 60%),
+    linear-gradient(170deg, #2A3A8F 0%, #1B2160 55%, #0B0F2A 100%);
 }
 .wall::after {
   content: ''; position: absolute; inset: 0; pointer-events: none;
@@ -283,7 +288,7 @@ svg { display: block; }
 .ic { display: grid; place-items: center; overflow: hidden; }
 .ic svg { width: 58%; height: 58%; }
 .ic-msg { background: linear-gradient(180deg, #5DE07A, #28C24B); color: #fff; }
-.ic-nhis { background: linear-gradient(160deg, #FFFDF8, #F1E9DB); color: var(--coral); font-weight: 800; letter-spacing: -.04em; }
+.ic-nhis { background: linear-gradient(160deg, #FFFFFF, #E9EDF5); color: var(--coral); font-weight: 800; letter-spacing: -.04em; }
 .ic-nhis .re-glyph { font-size: 25px; line-height: 1; }
 .ic-pay { background: linear-gradient(180deg, #3C6FD8, #2A4FA6); color: #fff; }
 .ic-cal { background: #fff; color: #111; flex-direction: column; }
@@ -350,7 +355,7 @@ svg { display: block; }
 .mlist-item .mh time { font-size: 14.5px; color: #8E8E93; }
 .mlist-item p { font-size: 15px; color: #8E8E93; line-height: 1.35; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 .verified { width: 15px; height: 15px; color: var(--blue); flex: none; }
-.org-av { background: linear-gradient(160deg, #FFFDF8, #F1E9DB) !important; color: var(--coral) !important; font-weight: 800 !important; letter-spacing: -.04em; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); }
+.org-av { background: linear-gradient(160deg, #FFFFFF, #E9EDF5) !important; color: var(--coral) !important; font-weight: 800 !important; letter-spacing: -.04em; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.08); }
 
 .thread-nav { flex-direction: column; height: auto; padding-bottom: 8px; align-items: stretch; }
 .thread-nav .row { display: flex; align-items: center; height: 44px; position: relative; }
@@ -462,7 +467,7 @@ svg { display: block; }
 .envelope-head .subj .re { font-weight: 800; }
 .envelope-head .meta { margin-top: 12px; font-size: 13px; color: var(--ink-3); line-height: 1.7; }
 .envelope-head .meta b { color: var(--ink-2); font-weight: 600; display: inline-block; width: 64px; }
-.letter-body { margin: 0 16px; padding: 22px 20px 10px; background: #FFFDF9; border: 1px solid #EDE5D6; border-top: 0; border-radius: 0 0 22px 22px;
+.letter-body { margin: 0 16px; padding: 22px 20px 10px; background: #FFFFFF; border: 1px solid #E3E7EE; border-top: 0; border-radius: 0 0 22px 22px;
   background-image: repeating-linear-gradient(180deg, transparent 0 31px, rgba(228,102,74,.06) 31px 32px); }
 .greet-l { font-family: var(--serif); font-size: 19px; line-height: 1.65; margin-bottom: 18px; }
 .ls { padding: 18px 0 20px; border-top: 1px solid #EFE6D6; }

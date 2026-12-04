@@ -122,8 +122,8 @@ function renderIntro() {
       <span class="chev">${I.chev}</span>
     </button>`).join('');
   introEl.innerHTML = `
-    <div class="intro-eyebrow">RE:BOOM 공모전 · A안 시연</div>
-    <div class="intro-mark"><span class="re">Re:</span> 건강보험</div>
+    <div class="intro-eyebrow">RE:BOOM 공모전 · RE:PLY 프로젝트</div>
+    <div class="intro-mark"><span class="re">RE:</span>PLY</div>
     <div class="intro-sub">보험료에 답장합니다</div>
     <p class="intro-p">2027년 8월 25일. 건강보험이 처음으로 <b>매달 보험료에 답장</b>하기 시작한 세계입니다. 이 세계에 사는 한 사람의 휴대폰을 잠시 빌려 보세요.</p>
     <div class="intro-q">누구의 휴대폰을 볼까요?</div>
@@ -141,7 +141,7 @@ async function start(id) {
   introEl.classList.add('out');
   const boot = document.createElement('div');
   boot.className = 'boot';
-  boot.innerHTML = '<div class="boot-mark"><span>Re:</span> 2027</div><p>2027년 8월 25일 오전 9:00</p>';
+  boot.innerHTML = '<div class="boot-mark"><span>RE:</span>PLY</div><p>2027년 8월 25일 오전 9:00</p>';
   screen.appendChild(boot);
   await wait(1700);
   introEl.classList.add('hide');
